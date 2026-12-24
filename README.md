@@ -7,7 +7,7 @@ Domaines d'action : **Santé · Éducation · Environnement**.
 
 ## Contenu
 
-Site statique de huit pages. Les textes sont dans `_src/build.py`, qui génère les `.html` :
+Site statique de sept pages. Les textes sont dans `_src/build.py`, qui génère les `.html` :
 
     python3 _src/build.py   (demande Pillow)
 

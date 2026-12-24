@@ -88,8 +88,6 @@ h3+.liste,h3+p{margin-top:.5em}
 .fil article.sans{grid-template-columns:1fr;background:var(--b);padding:28px}
 .fil img{width:100%;aspect-ratio:4/3;object-fit:cover}.fil h3{font-size:1.4rem;margin-bottom:.4em}
 
-.couv{background:var(--b);aspect-ratio:3/4;max-width:360px;width:100%;margin-inline:auto;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
-.couv img{background:#fff;border-radius:50%;padding:10px;margin-bottom:auto;width:150px}.couv b{font:800 2rem/1.1 Montserrat,sans-serif}
 .moyens{display:grid;gap:20px}.moyens>div{background:var(--g);padding:28px}.moyens p{margin-top:.6em}
 .num a{font:800 clamp(1.5rem,3vw,2.1rem) Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
 details{border-bottom:1px solid var(--n);padding:6px 0}summary{font-weight:700;padding:14px 0;cursor:pointer}details p{padding-bottom:16px}

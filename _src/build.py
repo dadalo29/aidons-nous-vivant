@@ -12,7 +12,7 @@ PART = 'mailto:contact@anv-asso.org?subject=Proposition%20de%20partenariat'
 EXT = ' target="_blank" rel="noopener"'
 
 MENU = [('association', "L'association"), ('actions', 'Nos actions'), ('realisations', 'Sur le terrain'),
-        ('rapports', 'Rapports'), ('s-engager', "S'engager"), ('contact', 'Contact')]
+        ('s-engager', "S'engager"), ('contact', 'Contact')]
 
 def img(name, alt, cls='', eager=False, pos=''):
     from PIL import Image
@@ -63,7 +63,7 @@ def page(slug, title, desc, body):
 <div class="w foot">
 <div><img src="images/logo-blanc.svg" width="150" height="152" alt="Aidons Nous Vivant" loading="lazy">
 <p>Association humanitaire à but non lucratif, non confessionnelle, non clanique et apolitique. Fondée à Dakar en 2021.</p></div>
-<div><h2>L'association</h2><a href="association.html">Notre histoire</a><a href="actions.html">Nos actions</a><a href="realisations.html">Sur le terrain</a><a href="rapports.html">Rapports et transparence</a></div>
+<div><h2>L'association</h2><a href="association.html">Notre histoire</a><a href="actions.html">Nos actions</a><a href="realisations.html">Sur le terrain</a></div>
 <div><h2>Agir avec nous</h2>{don(cls='')}{adh(cls='')}<a href="s-engager.html#partenaire">Devenir partenaire</a><a href="s-engager.html#questions">Questions fréquentes</a></div>
 <div><h2>Nous joindre</h2><a href="mailto:contact@anv-asso.org">contact@anv-asso.org</a><a href="tel:+221773607470">+221 77 360 74 70</a><a href="{INSTA}"{EXT}>Instagram</a><a href="{TIKTOK}"{EXT}>TikTok</a></div>
 </div>
@@ -127,7 +127,7 @@ P['index'] = ('Aidons Nous Vivant, association humanitaire au Sénégal',
 <section class="bleu"><div class="w">
 <h2>Ce que nous avons fait en 2025</h2>
 {CHIFFRES}
-<p><a class="lien" href="rapports.html">Voir nos rapports</a></p>
+<p><a class="lien" href="realisations.html#a2025">Voir ces actions</a></p>
 </div></section>
 <section class="w duo">
 <div><h2>Née pendant le Covid, toujours là</h2>
@@ -197,17 +197,6 @@ P['realisations'] = ('Sur le terrain | Aidons Nous Vivant', "Toutes les actions 
  head('Sur le terrain depuis 2022', "Nos actions, année par année.", 'ndogou-2025', "Des repas prêts à être distribués à Saint-Louis")
  + f'<nav class="w annees" aria-label="Années">{"".join(f"<a href=#a{y}>{y}</a>" for y in ans)}</nav>'
  + ''.join(f'<section class="w an" id="a{y}"><h2>{y}</h2><div class="fil">{"".join(act(a) for a in ACTIONS if a[0]==y)}</div></section>' for y in ans) + APPEL)
-
-P['rapports'] = ('Rapports et transparence | Aidons Nous Vivant', "Les chiffres et les rapports d'activité d'Aidons Nous Vivant.",
- head('Rapports et transparence', "Vous nous confiez votre argent ou votre temps. Voici ce que nous en faisons.") + f'''
-<section class="w duo haut rapport"><div class="couv" aria-hidden="true"><img src="images/logo.svg" width="150" height="152" alt=""><b>Rapport d'activité annuel</b><span>Aidons Nous Vivant</span></div>
-<div><h2>Le rapport d'activité annuel arrive</h2>
-<p>Il est en cours de finalisation. Vous pourrez le lire et le télécharger ici : nos actions, nos comptes, nos partenaires et nos projets.</p>
-<p>D'ici là, pour toute question sur nos activités ou nos comptes, écrivez-nous à <a href="mailto:contact@anv-asso.org">contact@anv-asso.org</a>.</p></div></section>
-<section class="bleu"><div class="w"><h2>L'année 2025 en chiffres</h2>{CHIFFRES}</div></section>
-<section class="w texte"><h2>D'où viennent nos moyens</h2>
-<ul class="liste"><li>Les cotisations et les contributions des membres</li><li>Les dons du public</li><li>Les ventes solidaires : bracelets, bissap</li><li>L'appui de partenaires, en argent, en matériel ou en médicaments</li></ul>
-<p>Après chaque grande action, l'équipe rédige un bilan avec les recettes, les dépenses et les résultats.</p></section>''' + APPEL)
 
 P['s-engager'] = ("S'engager | Aidons Nous Vivant", "Faire un don, devenir bénévole ou partenaire d'Aidons Nous Vivant.",
  head('Agir avec nous', "Un don, quelques heures ou un partenariat : tout sert.", 'don-de-sang', "Trois bénévoles souriants le jour d'un don de sang", '50% 40%') + f'''
