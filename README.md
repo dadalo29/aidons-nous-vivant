@@ -7,10 +7,12 @@ Domaines d'action : **Santé · Éducation · Environnement**.
 
 ## Contenu
 
-Site statique, une seule page, responsive et accessible.
+Site statique de huit pages. Les textes sont dans `_src/build.py`, qui génère les `.html` :
 
-- `index.html` — la page (HTML + CSS + JS, tout-en-un)
-- `images/` — logo officiel (SVG), photos HD des actions
+    python3 _src/build.py   (demande Pillow)
+
+- `css/style.css` : couleurs et polices de la charte ANV 2025
+- `images/photos/` : photos des actions
 
 ## Mise en ligne
 
