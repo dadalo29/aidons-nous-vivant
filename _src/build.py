@@ -3,7 +3,7 @@
 Modifier les textes ici, jamais directement dans les .html."""
 import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '12'  # à augmenter quand le CSS ou le JS change
+V = '13'  # à augmenter quand le CSS ou le JS change
 # Lien d'un formulaire de don en ligne ACTIF (HelloAsso par exemple). Vide = les boutons mènent à la page S'engager.
 # Le 24/12/2026, la page HelloAsso d'ANV n'avait aucun formulaire ouvert.
 DON_EN_LIGNE = ''
@@ -11,6 +11,7 @@ DON = DON_EN_LIGNE or 's-engager.html#don'
 FORM = 'https://forms.gle/49jUmQCYAVXfT3759'
 INSTA = 'https://www.instagram.com/aidons_nous_vivant/'
 TIKTOK = 'https://www.tiktok.com/@aidons_nous_vivant'
+MORINGA = '221711620021'  # WhatsApp des commandes Moringa Délices
 PART = 'mailto:contact@anv-asso.org?subject=Proposition%20de%20partenariat'
 EXT = ' target="_blank" rel="noopener"'
 
@@ -73,7 +74,7 @@ def page(slug, title, desc, body):
 <div><img src="images/logo-blanc.svg" width="150" height="152" alt="Aidons Nous Vivant" loading="lazy">
 <p>Association humanitaire à but non lucratif, non confessionnelle, non clanique et apolitique. Fondée à Dakar en 2021.</p></div>
 <div><h2>L'association</h2><a href="association.html">Notre histoire</a><a href="actions.html">Nos actions</a><a href="realisations.html">Sur le terrain</a></div>
-<div><h2>Agir avec nous</h2>{don(cls='')}{adh(cls='')}<a href="s-engager.html#partenaire">Devenir partenaire</a><a href="s-engager.html#questions">Questions fréquentes</a></div>
+<div><h2>Agir avec nous</h2>{don(cls='')}{adh(cls='')}<a href="s-engager.html#partenaire">Devenir partenaire</a><a href="moringa-delices.html">Moringa Délices</a><a href="s-engager.html#questions">Questions fréquentes</a></div>
 <div><h2>Nous joindre</h2><a href="mailto:contact@anv-asso.org">contact@anv-asso.org</a><a href="tel:+221773607470">+221 77 360 74 70</a><a href="{INSTA}"{EXT}>Instagram</a><a href="{TIKTOK}"{EXT}>TikTok</a></div>
 </div>
 <div class="w legal"><span>© 2026 Aidons Nous Vivant</span><a href="mentions-legales.html">Mentions légales</a><span>Site réalisé par Gaydel Digital</span></div>
@@ -225,6 +226,29 @@ P['s-engager'] = ("S'engager | Aidons Nous Vivant", "Faire un don, devenir bén�
 <details><summary>Qui peut rejoindre l'association ?</summary><p>Toute personne qui accepte ses statuts, sans distinction de religion, d'origine ou d'opinion.</p></details>
 <details><summary>J'habite hors du Sénégal, puis-je aider ?</summary><p>Oui. La diaspora donne, collecte et organise ses propres actions, comme la maraude de Marseille en mars 2026.</p></details>
 <details><summary>Puis-je donner des vêtements ou des médicaments ?</summary><p>Écrivez-nous d'abord à contact@anv-asso.org : nous vous dirons ce qui est utile pour la prochaine action et où le déposer.</p></details></div></section>''')
+
+def wa(quoi):
+    from urllib.parse import quote
+    return f'https://wa.me/{MORINGA}?text=' + quote(f'Bonjour, je souhaite commander {quoi} Moringa Délices.')
+PRODUITS = [('huile', 'Huile de soin', 'Pour la peau et les cheveux.', '4&nbsp;500 F CFA', "l'huile de soin"),
+ ('poudre', 'Poudre de moringa', 'À ajouter aux plats et aux boissons.', '3 000 F CFA', 'la poudre de moringa'),
+ ('savon', 'Savon au moringa', 'En trois tailles : 1&nbsp;500, 2&nbsp;500 ou 4&nbsp;000&nbsp;F&nbsp;CFA.', 'Dès 1 500 F CFA', 'le savon au moringa')]
+P['moringa-delices'] = ('Moringa Délices, la marque solidaire | Aidons Nous Vivant', "Huile, poudre et savon au moringa : la marque solidaire qui aide à financer les actions d'Aidons Nous Vivant.",
+ head('Moringa Délices', "La marque solidaire qui aide à financer les actions d'Aidons Nous Vivant.", 'moringa-coffret', "Un coffret Moringa Délices avec une huile de soin, un sachet de poudre et un savon", '50% 55%') + f"""
+<section class="w"><h2>Nos produits</h2><div class="trois">
+{''.join(f'<a href="{wa(q)}"{EXT}>{img("moringa-" + i, n)}<div><h3>{n}</h3><p>{x}</p><p class="prix">{p}</p><span class="cde">Commander</span></div></a>' for i, n, x, p, q in PRODUITS)}
+</div></section>
+<section class="w duo">{img('moringa-ensemble', "Le savon, l'huile et la poudre de moringa posés sur un tissu brodé")}
+<div><h2>À offrir ou à s'offrir</h2><dl class="offres">
+<div><dt>Coffret Fondateur</dt><dd>La poudre, l'huile et le savon dans un coffret.</dd><dd class="prix">9 500 F CFA</dd></div>
+<div><dt>Duo Éclat</dt><dd>La poudre et l'huile de soin.</dd><dd class="prix">7 000 F CFA</dd></div></dl>
+<p><a class="btn" href="{wa('un coffret')}"{EXT}>Commander sur WhatsApp</a></p></div></section>
+<section class="appel"><div class="w"><h2>100 % des bénéfices pour nos actions</h2>
+<div><p>Des repas, des consultations, des médicaments : chaque achat aide ANV à agir sur le terrain.</p></div></div></section>
+<section class="w duo haut"><div><h2>Une marque née de l'engagement</h2>
+<p>Lauréate d'une bourse internationale, Mary Gail, fondatrice d'Aidons Nous Vivant, a obtenu le financement qui a permis de créer Moringa Délices. La marque a été lancée le 14 février 2026.</p>
+<p>Elle est portée par des membres de l'association et gère ses propres finances.</p></div>
+<div class="moyens"><div><h3>Pour commander</h3><p>Écrivez sur WhatsApp, en précisant le produit et votre quartier.</p><p class="num"><a href="{wa('un produit')}"{EXT}>+221 71 162 00 21</a></p><p><a href="mailto:moringadelices@gmail.com">moringadelices@gmail.com</a></p></div></div></section>""")
 
 P['contact'] = ('Contact | Aidons Nous Vivant', "Écrire ou téléphoner à Aidons Nous Vivant.",
  head('Nous écrire, nous appeler', "Une question, une idée, une situation à nous signaler ?") + f'''
