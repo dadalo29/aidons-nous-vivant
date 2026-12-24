@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Génère les pages du site ANV. Usage : python3 _src/build.py (depuis la racine du dépôt).
 Modifier les textes ici, jamais directement dans les .html."""
-import html, pathlib
+import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '11'  # à augmenter quand le CSS ou le JS change
-DON = 'https://www.helloasso.com/associations/aidons-nous-vivant-senegal/formulaires/1'
+V = '12'  # à augmenter quand le CSS ou le JS change
+# Lien d'un formulaire de don en ligne ACTIF (HelloAsso par exemple). Vide = les boutons mènent à la page S'engager.
+# Le 24/12/2026, la page HelloAsso d'ANV n'avait aucun formulaire ouvert.
+DON_EN_LIGNE = ''
+DON = DON_EN_LIGNE or 's-engager.html#don'
 FORM = 'https://forms.gle/49jUmQCYAVXfT3759'
 INSTA = 'https://www.instagram.com/aidons_nous_vivant/'
 TIKTOK = 'https://www.tiktok.com/@aidons_nous_vivant'
@@ -17,24 +20,30 @@ MENU = [('association', "L'association"), ('actions', 'Nos actions'), ('realisat
 def img(name, alt, cls='', eager=False, pos=''):
     from PIL import Image
     w, h = Image.open(ROOT / f'images/photos/{name}.jpg').size
-    return (f'<img src="images/photos/{name}.jpg" width="{w}" height="{h}" alt="{html.escape(alt)}"'
+    big = 'sizes="(max-width:800px) 100vw, 60vw"' if eager else 'sizes="(max-width:800px) 92vw, 600px"'
+    return (f'<img src="images/photos/{name}.jpg" srcset="images/photos/petit/{name}.jpg {min(w, 800)}w, images/photos/{name}.jpg {w}w" {big} width="{w}" height="{h}" alt="{html.escape(alt)}"'
             + (f' class="{cls}"' if cls else '') + (f' style="object-position:{pos}"' if pos else '')
             + ('' if eager else ' loading="lazy"') + '>')
 
-def don(txt='Faire un don', cls='btn'): return f'<a class="{cls}" href="{DON}"{EXT}>{txt}</a>'
+def don(txt='Faire un don', cls='btn'): return f'<a class="{cls}" href="{DON}"{EXT if DON_EN_LIGNE else ""}>{txt}</a>'
 def adh(txt='Devenir bénévole', cls='btn'): return f'<a class="{cls}" href="{FORM}"{EXT}>{txt}</a>'
+
+LD = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'NGO', 'name': 'Aidons Nous Vivant', 'alternateName': 'ANV',
+      'url': 'https://anv-asso.org/', 'logo': 'https://anv-asso.org/images/favicon-512.png', 'foundingDate': '2021', 'email': 'contact@anv-asso.org', 'telephone': '+221773607470',
+      'areaServed': 'Sénégal', 'sameAs': [INSTA, TIKTOK]}, ensure_ascii=False) + '</script>\n'
 
 def page(slug, title, desc, body):
     nav = ''.join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{t}</a>' for s, t in MENU)
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{'<base href="/"><meta name="robots" content="noindex">' if slug == "404" else ""}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(desc)}">
+{"" if slug == "404" else f'<link rel="canonical" href="https://anv-asso.org/{"" if slug == "index" else slug + ".html"}">'}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://anv-asso.org/images/photos/equipe-dakar-2026.jpg">
@@ -46,7 +55,7 @@ def page(slug, title, desc, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Open+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css?v={V}">
-</head>
+{LD if slug == "index" else ""}</head>
 <body class="p-{slug}">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
@@ -69,7 +78,7 @@ def page(slug, title, desc, body):
 </div>
 <div class="w legal"><span>© 2026 Aidons Nous Vivant</span><a href="mentions-legales.html">Mentions légales</a><span>Site réalisé par Gaydel Digital</span></div>
 </footer>
-<div class="bar">{adh('Bénévole', 'btn noir')}{don()}</div>
+<nav class="bar" aria-label="Agir">{adh('Bénévole', 'btn noir')}{don()}</nav>
 <script src="js/main.js?v={V}"></script>
 </body>
 </html>
@@ -82,7 +91,7 @@ def head(h1, p, photo=None, alt='', pos=''):
 APPEL = f'''<section class="appel"><div class="w">
 <h2>Votre don part directement sur le terrain</h2>
 <div><p>Des repas, des consultations, des médicaments, des kits d'hygiène. Tous nos membres sont bénévoles.</p>
-<p class="act">{don('Donner en ligne', 'btn blanc')}<a class="lien" href="s-engager.html#don">Wave, Orange Money et autres façons de donner</a></p></div>
+<p class="act">{don('Faire un don', 'btn blanc')}<span>Par Wave ou Orange Money : +221 77 360 74 70</span></p></div>
 </div></section>'''
 
 # ---- Actions, de la plus récente à la plus ancienne : (année, date, titre, texte, photo, alt)
@@ -199,11 +208,13 @@ P['realisations'] = ('Sur le terrain | Aidons Nous Vivant', "Toutes les actions 
  + f'<nav class="w annees" aria-label="Années">{"".join(f"<a href=#a{y}>{y}</a>" for y in ans)}</nav>'
  + ''.join(f'<section class="w an" id="a{y}"><h2>{y}</h2><div class="fil">{"".join(act(a) for a in ACTIONS if a[0]==y)}</div></section>' for y in ans) + APPEL)
 
+EN_LIGNE = (f'<div><h3>En ligne, par carte</h3><p>Paiement sécurisé sur HelloAsso.</p><p>{don("Donner en ligne")}</p></div>' if DON_EN_LIGNE else
+  '<div><h3>Un autre moyen de paiement ?</h3><p>Vous vivez hors du Sénégal ou préférez donner autrement : écrivez-nous à <a href="mailto:contact@anv-asso.org?subject=Faire%20un%20don">contact@anv-asso.org</a>.</p></div>')
 P['s-engager'] = ("S'engager | Aidons Nous Vivant", "Faire un don, devenir bénévole ou partenaire d'Aidons Nous Vivant.",
- head('Agir avec nous', "Un don, quelques heures ou un partenariat : tout sert.", 'don-de-sang', "Trois bénévoles souriants le jour d'un don de sang", '50% 40%') + f'''
+ head('Agir avec nous', "Un don, quelques heures ou un partenariat&nbsp;: tout sert.", 'don-de-sang', "Trois bénévoles souriants le jour d'un don de sang", '50% 40%') + f'''
 <section id="don" class="w duo haut"><div><h2>Faire un don</h2><p>Votre don finance les repas, les campagnes médicales, les médicaments et les kits distribués aux enfants.</p></div>
-<div class="moyens"><div><h3>En ligne, par carte</h3><p>Paiement sécurisé sur HelloAsso.</p><p>{don('Donner sur HelloAsso')}</p></div>
-<div><h3>Wave ou Orange Money</h3><p>Envoyez votre don au numéro de l'association :</p><p class="num"><a href="tel:+221773607470">+221 77 360 74 70</a></p><button class="lien" type="button" data-copie="+221773607470">Copier le numéro</button></div></div></section>
+<div class="moyens"><div><h3>Wave ou Orange Money</h3><p>Envoyez votre don au numéro de l'association :</p><p class="num"><a href="tel:+221773607470">+221 77 360 74 70</a></p><button class="lien" type="button" data-copie="+221773607470">Copier le numéro</button></div>
+{EN_LIGNE}</div></section>
 <section id="benevole" class="fond"><div class="w duo inv">{img('ndogou-2026-pain', "Une bénévole prépare les repas de ndogou", cls='haute')}<div><h2>Devenir bénévole</h2>
 <p>L'association est ouverte à tous. Vous pouvez aider à préparer une distribution, accueillir les patients d'une campagne médicale, collecter des dons ou prêter main-forte à la communication.</p>
 <p>Remplissez le formulaire d'adhésion et l'équipe vous recontacte.</p><p>{adh("Remplir le formulaire d'adhésion", 'btn')}</p></div></div></section>
@@ -230,9 +241,21 @@ P['mentions-legales'] = ('Mentions légales | Aidons Nous Vivant', "Mentions lé
  head('Mentions légales', "Qui publie ce site et comment nous joindre.") + '''
 <section class="w texte"><h2>Éditeur</h2><p>Association Aidons Nous Vivant, association à but non lucratif fondée à Dakar (Sénégal) en 2021.<br>E-mail : contact@anv-asso.org<br>Téléphone : +221 77 360 74 70</p>
 <h2>Réalisation et hébergement</h2><p>Site réalisé par Gaydel Digital. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-<h2>Données personnelles</h2><p>Ce site ne dépose pas de cookie de suivi et n'enregistre pas les messages : le formulaire de contact ouvre votre propre messagerie. Les dons et les adhésions passent par HelloAsso et Google Forms, qui appliquent leurs propres règles. Les polices de caractères sont chargées depuis Google Fonts.</p>
+<h2>Données personnelles</h2><p>Ce site ne dépose pas de cookie de suivi et n'enregistre pas les messages : le formulaire de contact ouvre votre propre messagerie. Les adhésions passent par Google Forms et les dons par des services de paiement externes, qui appliquent leurs propres règles. Les polices de caractères sont chargées depuis Google Fonts.</p>
 <h2>Photos</h2><p>Les photos montrent les actions de l'association. Si vous y apparaissez et souhaitez le retrait d'une image, écrivez-nous et nous la retirerons.</p></section>''')
 
+P['404'] = ('Page introuvable | Aidons Nous Vivant', "Cette page n'existe pas.",
+ head('Cette page est introuvable', "Elle a peut-être été déplacée.") + '<section class="w"><p><a class="btn" href="index.html">Retour à l\'accueil</a></p></section>')
+
+from PIL import Image
+(ROOT / 'images/photos/petit').mkdir(exist_ok=True)
+for f in (ROOT / 'images/photos').glob('*.jpg'):
+    out = f.parent / 'petit' / f.name
+    if not out.exists() or out.stat().st_mtime < f.stat().st_mtime:
+        im = Image.open(f); im.thumbnail((800, 4000)); im.save(out, quality=76, progressive=True, icc_profile=im.info.get('icc_profile'))
+(ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://anv-asso.org/sitemap.xml\n')
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'<url><loc>https://anv-asso.org/{"" if s == "index" else s + ".html"}</loc></url>\n' for s in P if s != '404') + '</urlset>\n')
 for s, (t, d, b) in P.items():
     (ROOT / f'{s}.html').write_text(page(s, t, d, b), encoding='utf-8')
 print(len(P), 'pages')

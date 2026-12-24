@@ -25,7 +25,7 @@ pointer le domaine **anv-asso.org** dessus.
 - Mail : contact@anv-asso.org
 - Tél : +221 77 360 74 70
 - Dakar · Saint-Louis · Kaolack — Sénégal
-- Don : https://www.helloasso.com/associations/aidons-nous-vivant-senegal/formulaires/1
+- Don : les boutons mènent à `s-engager.html#don` (Wave / Orange Money). Dès qu'un formulaire HelloAsso est ouvert, mettre son lien dans `DON_EN_LIGNE` (`_src/build.py`) et régénérer. Ancien lien, sans formulaire ouvert le 24/12/2026 : https://www.helloasso.com/associations/aidons-nous-vivant-senegal/formulaires/1
 
 ---
 Réalisé par Gaydel Digital.
