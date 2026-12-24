@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anv-asso.org/sitemap.xml
