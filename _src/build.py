@@ -3,7 +3,7 @@
 Modifier les textes ici, jamais directement dans les .html."""
 import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = '10'  # à augmenter quand le CSS ou le JS change
+V = '11'  # à augmenter quand le CSS ou le JS change
 DON = 'https://www.helloasso.com/associations/aidons-nous-vivant-senegal/formulaires/1'
 FORM = 'https://forms.gle/49jUmQCYAVXfT3759'
 INSTA = 'https://www.instagram.com/aidons_nous_vivant/'
@@ -108,13 +108,20 @@ def act(a, h='h3'):
     y, d, t, x, p, alt = a
     return f'<article{"" if p else " class=sans"}>{img(p, alt, pos=HAUT.get(p, "")) if p else ""}<div><p class="date">{(d + " " + str(y)).strip()}</p><{h}>{t}</{h}><p>{x}</p></div></article>'
 
-CHIFFRES = '''<dl class="chiffres">
-<div class="g"><dt>repas servis pendant le ramadan</dt><dd>+ 1 000</dd></div>
-<div><dt>patients soignés à Fass Ngom</dt><dd>310</dd></div>
-<div><dt>talibés aidés dans deux daaras</dt><dd>65</dd></div>
-<div><dt>poches de sang collectées</dt><dd>18</dd></div>
-</dl>'''
+def nb(n): return f'<span data-n="{n}">{n:,}</span>'.replace(',', '\u202f')
+MOSAIQUE = f'''<section class="w"><h2>Ce que nous avons fait en 2025</h2><div class="mosaique">
+<a class="m rouge grand" href="realisations.html#a2025"><b>+ {nb(1000)}</b><span>repas servis pendant le ramadan, à Saint-Louis</span></a>
+<div class="m photo">{img('sacs-ndogou', "Sacs de ndogou bleus et rouges prêts à être distribués")}</div>
+<a class="m bleue" href="realisations.html#a2025"><b>{nb(310)}</b><span>patients soignés gratuitement à Fass Ngom</span></a>
+<div class="m photo">{img('fass-ngom-groupe', "L'équipe de la campagne médicale de Fass Ngom")}</div>
+<a class="m noire" href="realisations.html#a2025"><b>{nb(65)}</b><span>talibés aidés dans deux daaras de Kaolack</span></a>
+<a class="m grise" href="realisations.html#a2025"><b>{nb(18)}</b><span>poches de sang collectées</span></a>
+</div></section>'''
 
+FL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{}"/></svg>'
+FL_G, FL_D = FL.format('M20 12H4m7-7-7 7 7 7'), FL.format('M4 12h16m-7-7 7 7-7 7')
+RAIL = ''.join(f'<a href="realisations.html#a{y}">{img(ph, alt, pos=HAUT.get(ph, ""))}<div><p class="date">{(d + " " + str(y)).strip()}</p><h3>{t}</h3></div></a>'
+               for y, d, t, _, ph, alt in ACTIONS if ph and y >= 2025)
 P = {}
 P['index'] = ('Aidons Nous Vivant, association humanitaire au Sénégal',
  "Depuis 2021, les bénévoles d'Aidons Nous Vivant agissent au Sénégal pour la santé, l'éducation et l'environnement. Donnez, devenez bénévole ou partenaire.",
@@ -124,11 +131,7 @@ P['index'] = ('Aidons Nous Vivant, association humanitaire au Sénégal',
 <p class="act">{don(cls='btn blanc')}{adh(cls='lien')}</p></div>
 {img('equipe-dakar-2026', "Des dizaines de bénévoles d'Aidons Nous Vivant saluent après la distribution du 7 mars 2026 à Dakar", eager=True, pos='50% 65%')}
 </section>
-<section class="bleu"><div class="w">
-<h2>Ce que nous avons fait en 2025</h2>
-{CHIFFRES}
-<p><a class="lien" href="realisations.html#a2025">Voir ces actions</a></p>
-</div></section>
+{MOSAIQUE}
 <section class="w duo">
 <div><h2>Née pendant le Covid, toujours là</h2>
 <p>En 2021, à Dakar, des amis refusent de regarder des familles s'enfoncer dans l'isolement et la précarité. Ils commencent par de petites distributions. Aujourd'hui, l'association réunit plus de 60 bénévoles actifs à Dakar, Saint-Louis et Kaolack, et une diaspora qui se mobilise jusqu'à Marseille.</p>
@@ -136,15 +139,13 @@ P['index'] = ('Aidons Nous Vivant, association humanitaire au Sénégal',
 <p><a class="lien" href="association.html">Lire notre histoire</a></p></div>
 {img('benevole-foulard', "Une bénévole en polo Aidons Nous Vivant, masque et foulard rouge", pos='50% 30%')}
 </section>
-<section class="une"><a href="realisations.html">{img('bargny-pharmacie', "Bénévole portant un polo « Donne ton cœur pour servir » à la pharmacie de la journée de Bargny", pos='50% 70%')}</a>
-<div class="t"><p class="date">25 avril 2026</p><h2>À Bargny, 176 talibés ont vu un médecin</h2>
-<p>Consultations, soins dentaires, médicaments, vêtements et kits d'hygiène : une journée entière consacrée à des enfants qui voient rarement un médecin.</p>
-<p><a class="lien" href="realisations.html">Toutes nos actions sur le terrain</a></p></div></section>
-<section class="w"><h2>Trois domaines, choisis sur le terrain</h2>
+<section class="defile"><div class="w dh"><h2>Dernières nouvelles du terrain</h2><div class="fl"><button type="button" data-dir="-1" aria-label="Actions précédentes">{FL_G}</button><button type="button" data-dir="1" aria-label="Actions suivantes">{FL_D}</button></div></div>
+<div class="rail" tabindex="0" role="region" aria-label="Dernières actions">{RAIL}</div></section>
+<section class="w"><h2>Trois domaines d'action</h2>
 <div class="trois">
-<a href="actions.html#sante">{img('fass-ngom-equipe', "L'équipe santé en gilets rouges à Fass Ngom")}<h3>Santé</h3><p>Campagnes médicales gratuites, don de sang, prise en charge d'ordonnances.</p></a>
-<a href="actions.html#education">{img('vivres-kaolack', "Vivres rassemblés pour deux daaras de Kaolack")}<h3>Éducation et enfance</h3><p>Vivres, vêtements et soins pour les daaras, soutien à la scolarité.</p></a>
-<a href="actions.html#environnement">{img('set-setal', "Nettoyage d'une plage par une bénévole")}<h3>Environnement</h3><p>Set Sétal et sensibilisation des plus jeunes.</p></a>
+<a href="actions.html#sante">{img('fass-ngom-equipe', "L'équipe santé en gilets rouges à Fass Ngom")}<div><h3>Santé</h3><p>Campagnes médicales gratuites, don de sang, prise en charge d'ordonnances.</p></div></a>
+<a href="actions.html#education">{img('vivres-kaolack', "Vivres rassemblés pour deux daaras de Kaolack")}<div><h3>Éducation et enfance</h3><p>Vivres, vêtements et soins pour les daaras, soutien à la scolarité.</p></div></a>
+<a href="actions.html#environnement">{img('set-setal', "Nettoyage d'une plage par une bénévole")}<div><h3>Environnement</h3><p>Set Sétal et sensibilisation des plus jeunes.</p></div></a>
 </div></section>
 {APPEL}
 <section class="w"><h2>Suivez-nous sur Instagram</h2>
