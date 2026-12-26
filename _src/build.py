@@ -103,7 +103,7 @@ ACTIONS = [
  (2025, 'Novembre', 'Campagne médicale à Fass Ngom', "310 patients de 8 mois à 88 ans reçus gratuitement : médecine générale, soins dentaires, pédiatrie, gériatrie, gynécologie et ORL. Deux urgences diabétiques repérées ont été orientées vers le centre de santé de Mpal.", 'fass-ngom-groupe', "L'équipe de la campagne médicale de Fass Ngom"),
  (2025, '26 juillet', 'Des vivres pour deux daaras de Kaolack', "Riz, pâtes, lait, savon et vêtements remis à 65 talibés de Médina Baye et Ndangane par 16 bénévoles.", 'kaolack-riz', "Un bénévole porte un sac de riz à Kaolack"),
  (2025, 'Juin', 'Don de sang au CNTS', "18 poches collectées au Centre national de transfusion sanguine, autour de la Journée mondiale du donneur de sang.", 'don-de-sang-2025', "Des bénévoles réunis le jour du don de sang"),
- (2025, '4 avril', 'Du bissap pour financer la suite', "Une quinzaine de membres ont vendu du bissap et de l'eau à Saint-Louis, le jour de la fête de l'Indépendance, pour financer les actions à venir.", 'street-marketing', "Des bénévoles autour d'une table de bouteilles de bissap à Saint-Louis"),
+ (2025, '4 avril', 'Du bissap pour financer la suite', "Une quinzaine de membres ont vendu du bissap et de l'eau à Saint-Louis, le jour de la fête de l'Indépendance, pour financer les actions à venir.", None, ''),
  (2025, '22 mars', 'Plus de 1 000 repas à Saint-Louis', "L'objectif du ndogou était de 400 repas. Grâce aux contributions reçues en route, plus de 1 000 ont été servis.", 'ndogou-2025', "Des sacs de repas alignés avant la distribution à Saint-Louis"),
  (2024, 'Ramadan', 'Ndogou dans trois régions', "Distributions à Dakar, à Saint-Louis et à Kaolack.", 'ndogou-2024', "Bénévoles réunis pendant le ramadan 2024"),
  (2024, '', "Des ordonnances prises en charge", "Achat de médicaments prescrits à des enfants atteints de tuberculose et de maladies chroniques.", 'ordonnances', "Des bénévoles d'ANV assis à l'ombre des palmiers"),
@@ -147,7 +147,7 @@ P['index'] = ('Aidons Nous Vivant, association humanitaire au Sénégal',
 <p>En 2021, à Dakar, des amis refusent de regarder des familles s'enfoncer dans l'isolement et la précarité. Ils commencent par de petites distributions. Aujourd'hui, l'association réunit plus de 60 bénévoles actifs à Dakar, Saint-Louis et Kaolack, et une diaspora qui se mobilise jusqu'à Marseille.</p>
 <p>Elle est ouverte à tous, sans distinction de religion, d'origine ou d'opinion.</p>
 <p><a class="lien" href="association.html">Lire notre histoire</a></p></div>
-{img('benevole-foulard', "Une bénévole en polo Aidons Nous Vivant, masque et foulard rouge", pos='50% 30%')}
+{img('sac-ndogou', "Un bénévole en polo Aidons Nous Vivant tend un sac de ndogou", pos='50% 60%')}
 </section>
 <section class="defile"><div class="w dh"><h2>Dernières nouvelles du terrain</h2><div class="fl"><button type="button" data-dir="-1" aria-label="Actions précédentes">{FL_G}</button><button type="button" data-dir="1" aria-label="Actions suivantes">{FL_D}</button></div></div>
 <div class="rail" tabindex="0" role="region" aria-label="Dernières actions">{RAIL}</div></section>
@@ -159,7 +159,7 @@ P['index'] = ('Aidons Nous Vivant, association humanitaire au Sénégal',
 </div></section>
 {APPEL}
 <section class="w"><h2>Suivez-nous sur Instagram</h2>
-<div class="insta">{''.join(f'<a href="{INSTA}"{EXT} aria-label="{t}, voir sur Instagram">{img(p, t, pos=HAUT.get(p, ""))}</a>' for p, t in [('sac-ndogou','Don de ndogou'),('street-marketing','Vente de bissap à Saint-Louis'),('ndogou-2026-pain','Préparation du ndogou'),('don-de-sang','Don de sang'),('fass-ngom-groupe','Campagne médicale'),('ndogou-2025','Distribution à Saint-Louis')])}</div>
+<div class="insta">{''.join(f'<a href="{INSTA}"{EXT} aria-label="{t}, voir sur Instagram">{img(p, t, pos=HAUT.get(p, ""))}</a>' for p, t in [('kaolack-riz','Vivres pour les daaras de Kaolack'),('set-setal','Set Sétal sur la plage'),('ndogou-2026-pain','Préparation du ndogou'),('don-de-sang','Don de sang'),('fass-ngom-groupe','Campagne médicale'),('ndogou-2025','Distribution à Saint-Louis')])}</div>
 <p><a class="lien" href="{INSTA}"{EXT}>@aidons_nous_vivant</a></p></section>''')
 
 P['association'] = ("L'association | Aidons Nous Vivant", "L'histoire, la mission et les valeurs d'Aidons Nous Vivant, association humanitaire fondée à Dakar en 2021.",
